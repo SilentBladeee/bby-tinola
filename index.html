@@ -1,0 +1,294 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #071d16, #145c38, #071d16);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    color: white;
+    padding: 25px 0;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    z-index: 2;
+}
+
+h1 {
+    color: gold;
+    font-size: 35px;
+    text-shadow: 0 0 15px gold;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #fff0bd;
+    margin-bottom: 20px;
+}
+
+/* CHRISTMAS CAT */
+.cat {
+    font-size: 85px;
+    margin: 10px;
+    animation: bounce 2s infinite;
+    filter: drop-shadow(0 0 10px pink);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.cat-caption {
+    color: #ffb6c1;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.envelope {
+    background: #b91c1c;
+    padding: 40px 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(255,215,0,.4);
+    border: 3px solid gold;
+    transition: .4s;
+}
+
+.envelope:hover {
+    transform: scale(1.04);
+}
+
+.envelope h2 {
+    color: gold;
+}
+
+.envelope p {
+    margin-top: 12px;
+}
+
+.letter {
+    display: none;
+    background: #fff8e7;
+    color: #4b1717;
+    padding: 28px;
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 0 25px gold;
+    animation: appear .8s ease;
+    line-height: 1.7;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter h2 {
+    color: #b91c1c;
+    margin-bottom: 15px;
+}
+
+.letter p {
+    margin-bottom: 12px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: gold;
+    color: #4b1717;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: pink;
+    transform: scale(1.05);
+}
+
+.footer {
+    margin-top: 25px;
+    color: gold;
+    font-size: 13px;
+}
+
+/* FALLING SNOW */
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    color: pink;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎄 Merry Christmas! 🎄</h1>
+
+    <p class="subtitle">
+        A little Christmas surprise just for you ❤️
+    </p>
+
+    <!-- CUTE CHRISTMAS CAT -->
+    <div class="cat">🐱🎅</div>
+
+    <p class="cat-caption">
+        "Meowy Christmas!" 🐾
+    </p>
+
+    <div class="envelope" onclick="openLetter()">
+        <h2>💌 A Christmas Letter</h2>
+        <p>Click here to open your special gift!</p>
+        <p>🎁✨</p>
+    </div>
+
+    <div class="letter" id="letter">
+
+        <h2>Dear Special Someone ❤️</h2>
+
+        <div style="font-size:55px;">🐱💗</div>
+
+        <p>Merry Christmas! 🎄❤️</p>
+
+        <p>
+        I just want to wish you a Christmas filled
+        with happiness, love, laughter, and beautiful
+        memories.
+        </p>
+
+        <p>
+        Thank you for being someone who makes life
+        a little more special. I hope all your wishes
+        come true and that you always have a reason
+        to smile.
+        </p>
+
+        <p>
+        May your Christmas be as wonderful and
+        beautiful as you are. Never forget that
+        you are special and appreciated.
+        </p>
+
+        <p>
+        Sending you lots of love, hugs, and
+        Christmas blessings! ❤️
+        </p>
+
+        <h3>With Love,</h3>
+        <h2>Your Secret Admirer 💗</h2>
+
+        <p>🎄 Merry Christmas & Happy New Year! 🎆</p>
+
+        <button onclick="closeLetter()">
+            Close Letter ❤️
+        </button>
+
+    </div>
+
+    <div class="footer">
+        Made with ❤️ and Christmas Magic
+    </div>
+
+</div>
+
+<script>
+
+function openLetter() {
+    document.getElementById("letter").style.display = "block";
+    document.querySelector(".envelope").style.display = "none";
+}
+
+function closeLetter() {
+    document.getElementById("letter").style.display = "none";
+    document.querySelector(".envelope").style.display = "block";
+}
+
+// Falling snow
+for (let i = 0; i < 50; i++) {
+    let snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 15 + 10) + "px";
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(snow);
+}
+
+// Floating hearts
+for (let i = 0; i < 15; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    heart.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
+```
