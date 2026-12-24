@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,20 +14,19 @@
 }
 
 body {
-    font-family: Georgia, serif;
     min-height: 100vh;
-    background: linear-gradient(135deg, #071d16, #145c38, #071d16);
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #063b28, #176342, #063b28);
+    color: white;
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
     overflow-x: hidden;
-    color: white;
-    padding: 25px 0;
+    padding: 35px 0 100px;
 }
 
 .container {
-    text-align: center;
-    padding: 20px;
     width: 90%;
     max-width: 500px;
     z-index: 2;
@@ -35,9 +34,9 @@ body {
 
 h1 {
     color: gold;
-    font-size: 35px;
+    font-size: clamp(27px, 6vw, 38px);
     text-shadow: 0 0 15px gold;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
 }
 
 .subtitle {
@@ -45,33 +44,31 @@ h1 {
     margin-bottom: 20px;
 }
 
-/* CHRISTMAS CAT */
-.cat {
+.main-cat {
     font-size: 85px;
-    margin: 10px;
     animation: bounce 2s infinite;
-    filter: drop-shadow(0 0 10px pink);
+    filter: drop-shadow(0 0 12px white);
+    margin: 10px;
 }
 
 @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-12px); }
 }
 
 .cat-caption {
-    color: #ffb6c1;
-    margin-bottom: 20px;
+    color: pink;
     font-style: italic;
+    margin-bottom: 20px;
 }
 
 .envelope {
-    background: #b91c1c;
+    background: #bd1717;
     padding: 40px 15px;
-    border-radius: 15px;
-    cursor: pointer;
-    box-shadow: 0 0 30px rgba(255,215,0,.4);
     border: 3px solid gold;
-    transition: .4s;
+    border-radius: 17px;
+    box-shadow: 0 0 25px gold;
+    cursor: pointer;
+    transition: .3s;
 }
 
 .envelope:hover {
@@ -80,22 +77,32 @@ h1 {
 
 .envelope h2 {
     color: gold;
+    margin-bottom: 12px;
 }
 
 .envelope p {
-    margin-top: 12px;
+    margin: 10px;
 }
 
 .letter {
     display: none;
     background: #fff8e7;
     color: #4b1717;
-    padding: 28px;
+    padding: 25px;
     border-radius: 15px;
     margin-top: 20px;
+    line-height: 1.7;
     box-shadow: 0 0 25px gold;
     animation: appear .8s ease;
-    line-height: 1.7;
+}
+
+.letter h2 {
+    color: #b91c1c;
+    margin: 12px;
+}
+
+.letter p {
+    margin-bottom: 12px;
 }
 
 @keyframes appear {
@@ -109,45 +116,29 @@ h1 {
     }
 }
 
-.letter h2 {
-    color: #b91c1c;
-    margin-bottom: 15px;
-}
-
-.letter p {
-    margin-bottom: 12px;
-}
-
 button {
-    margin-top: 20px;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 25px;
     background: gold;
     color: #4b1717;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    margin-top: 15px;
     font-weight: bold;
     cursor: pointer;
-    font-size: 15px;
-}
-
-button:hover {
-    background: pink;
-    transform: scale(1.05);
 }
 
 .footer {
-    margin-top: 25px;
     color: gold;
-    font-size: 13px;
+    margin-top: 25px;
+    font-size: 14px;
 }
 
-/* FALLING SNOW */
+/* SNOW */
 .snow {
     position: fixed;
-    top: -10px;
-    color: white;
-    animation: fall linear infinite;
+    top: -20px;
     pointer-events: none;
+    animation: fall linear infinite;
     z-index: 1;
 }
 
@@ -160,17 +151,57 @@ button:hover {
 /* FLOATING HEARTS */
 .heart {
     position: fixed;
-    bottom: -20px;
-    color: pink;
-    animation: float 6s linear infinite;
+    bottom: -30px;
     pointer-events: none;
+    animation: floatUp linear infinite;
     z-index: 1;
 }
 
-@keyframes float {
+@keyframes floatUp {
     to {
         transform: translateY(-110vh);
         opacity: 0;
+    }
+}
+
+/* WALKING CHRISTMAS CAT */
+.walking-cat {
+    position: fixed;
+    bottom: 12px;
+    left: -120px;
+    font-size: 48px;
+    white-space: nowrap;
+    z-index: 5;
+    animation: walk 12s linear infinite;
+    filter: drop-shadow(0 0 8px pink);
+}
+
+@keyframes walk {
+    0% {
+        left: -120px;
+        transform: scaleX(1);
+    }
+    48% {
+        left: calc(100vw - 30px);
+        transform: scaleX(1);
+    }
+    50% {
+        left: calc(100vw - 30px);
+        transform: scaleX(-1);
+    }
+    98% {
+        left: -120px;
+        transform: scaleX(-1);
+    }
+    100% {
+        left: -120px;
+        transform: scaleX(1);
+    }
+}
+
+@media (max-width: 450px) {
+    .walking-cat {
+        font-size: 38px;
     }
 }
 </style>
@@ -186,8 +217,7 @@ button:hover {
         A little Christmas surprise just for you ❤️
     </p>
 
-    <!-- CUTE CHRISTMAS CAT -->
-    <div class="cat">🐱🎅</div>
+    <div class="main-cat">🐱🎅</div>
 
     <p class="cat-caption">
         "Meowy Christmas!" 🐾
@@ -203,7 +233,7 @@ button:hover {
 
         <h2>Dear Special Someone ❤️</h2>
 
-        <div style="font-size:55px;">🐱💗</div>
+        <div style="font-size:55px">🐱💗</div>
 
         <p>Merry Christmas! 🎄❤️</p>
 
@@ -248,6 +278,11 @@ button:hover {
 
 </div>
 
+<!-- WALKING CAT WITH CHRISTMAS PRESENT -->
+<div class="walking-cat">
+    🐈🎁
+</div>
+
 <script>
 
 function openLetter() {
@@ -265,12 +300,10 @@ for (let i = 0; i < 50; i++) {
     let snow = document.createElement("div");
     snow.className = "snow";
     snow.innerHTML = "❄";
-
     snow.style.left = Math.random() * 100 + "vw";
     snow.style.fontSize = (Math.random() * 15 + 10) + "px";
     snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
     snow.style.animationDelay = Math.random() * 5 + "s";
-
     document.body.appendChild(snow);
 }
 
@@ -279,11 +312,9 @@ for (let i = 0; i < 15; i++) {
     let heart = document.createElement("div");
     heart.className = "heart";
     heart.innerHTML = "❤️";
-
     heart.style.left = Math.random() * 100 + "vw";
     heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
     heart.style.animationDelay = Math.random() * 5 + "s";
-
     document.body.appendChild(heart);
 }
 
@@ -291,4 +322,3 @@ for (let i = 0; i < 15; i++) {
 
 </body>
 </html>
-```
